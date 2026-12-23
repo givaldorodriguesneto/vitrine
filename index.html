@@ -1,22 +1,139 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#d50000">
+<meta name="theme-color" content="#c40000">
 <title>Vitrine do Givaldo</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#d50000;color:#fff;font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-h1{font-size:clamp(44px,11vw,84px);line-height:1.05;margin:0 0 16px}
-p{font-size:clamp(20px,5vw,30px);margin:0 0 40px}
-a.botao{display:inline-block;background:#ffeb00;color:#000;font-weight:900;font-size:clamp(24px,6vw,38px);text-decoration:none;padding:24px 34px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#f4f4f4;color:#222}
+header{background:#c40000;color:#fff;text-align:center;padding:28px 16px 20px}
+header .icone{font-size:52px}
+header h1{font-size:34px;text-transform:lowercase;margin:6px 0}
+header p{font-size:16px;opacity:.95}
+.busca{max-width:900px;margin:14px auto 0;padding:0 14px}
+.busca input{width:100%;padding:13px 16px;border:2px solid #ddd;border-radius:12px;font-size:16px}
+.categorias{max-width:900px;margin:12px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.categorias button{border:2px solid #c40000;background:#fff;color:#c40000;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:bold;cursor:pointer}
+.categorias button.ativa{background:#c40000;color:#fff}
+.grade{max-width:900px;margin:16px auto;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;padding:16px 12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px}
+.card .emoji{font-size:46px}
+.card .cat{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:.5px}
+.card h2{font-size:16px;min-height:40px}
+.card .preco{font-size:24px;font-weight:bold;color:#c40000}
+.card a.comprar{margin-top:auto;background:#ffd400;color:#222;text-decoration:none;font-weight:bold;padding:12px;border-radius:10px;font-size:16px}
+.vazio{max-width:900px;margin:30px auto;text-align:center;color:#777;padding:0 14px}
+footer{text-align:center;color:#777;font-size:13px;padding:24px 16px 90px}
+#btnEditar{position:fixed;right:16px;bottom:16px;background:#ffd400;color:#222;border:none;font-weight:bold;font-size:16px;padding:14px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;z-index:10}
+#editor{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;overflow:auto;padding:16px}
+#editor .caixa{background:#fff;border-radius:16px;max-width:560px;margin:20px auto;padding:20px}
+#editor h2{margin-bottom:12px}
+#editor label{display:block;font-size:14px;font-weight:bold;margin:12px 0 4px}
+#editor input,#editor select{width:100%;padding:11px;border:2px solid #ddd;border-radius:10px;font-size:16px}
+#editor .linha{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+#editor button{flex:1;padding:13px;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
+.verde{background:#1a9e4b;color:#fff}.cinza{background:#eee}.vermelho{background:#c40000;color:#fff}
+#listaEditor{margin-top:18px;border-top:2px solid #eee;padding-top:12px}
+#listaEditor .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eee;font-size:14px}
+#listaEditor .item button{flex:none;padding:7px 12px;font-size:13px}
+#codigo{width:100%;height:120px;margin-top:10px;font-size:11px}
+.aviso{background:#fff8d6;border:2px solid #ffd400;border-radius:10px;padding:10px;font-size:13px;margin-top:14px}
 </style>
 </head>
 <body>
+<header>
+<div class="icone">🛍️</div>
 <h1>ofertas do givaldo</h1>
 <p>Arcoverde • PE — compra direto na loja</p>
-<a class="botao" href="https://muse.ai/s/minha-vitrine-editavel-xdxm6xqmgxsxdxquxj/H-kidZk6DEUuz-9wXhiNPUP3GogdWqmU2FnRI1NRTmk">ABRIR MINHA VITRINE</a>
+</header>
+<div class="busca"><input id="busca" type="search" placeholder="🔎 Buscar produto..."></div>
+<div class="categorias" id="categorias"></div>
+<main class="grade" id="grade"></main>
+<p class="vazio" id="vazio" style="display:none">Nenhum produto encontrado.</p>
+<footer>Compra feita direto na Shopee ou no Mercado Livre.<br>Posso ganhar comissão pelas compras feitas pelos links. Obrigado pela força! 🙏</footer>
+<button id="btnEditar">✏️ Editar vitrine</button>
+<div id="editor">
+<div class="caixa">
+<h2>✏️ Editar vitrine</h2>
+<label>Nome do produto</label><input id="fNome" placeholder="Ex.: Difusor de Aroma">
+<label>Preço (ex.: 22,55)</label><input id="fPreco" inputmode="decimal" placeholder="22,55">
+<label>Link de compra (Shopee ou Mercado Livre)</label><input id="fLink" placeholder="https://...">
+<label>Categoria</label>
+<select id="fCat"><option>Beleza</option><option>Casa e Cozinha</option><option>Saúde e Academia</option><option>Moda</option></select>
+<label>Emoji do produto</label><input id="fEmoji" placeholder="🛒" maxlength="4">
+<div class="linha">
+<button class="verde" id="btnSalvar">Salvar produto</button>
+<button class="cinza" id="btnLimpar">Limpar</button>
+<button class="vermelho" id="btnFechar">Fechar</button>
+</div>
+<div class="aviso">As mudanças ficam salvas <b>neste celular</b>. Para valer para todo mundo, toque em <b>"Gerar código para publicar"</b>, copie o código e mande para o Velox publicar, ou cole no GitHub substituindo a lista PRODUTOS.</div>
+<div class="linha"><button class="cinza" id="btnCodigo">Gerar código para publicar</button></div>
+<textarea id="codigo" readonly placeholder="O código aparece aqui..."></textarea>
+<div id="listaEditor"></div>
+</div>
+</div>
+<script>
+// ===== LISTA DE PRODUTOS (edite aqui ou pelo botão Editar vitrine) =====
+const PRODUTOS = [
+{nome:"Creatina 1kg",preco:"78,90",link:"https://meli.la/2GG79GG",categoria:"Saúde e Academia",emoji:"💪"},
+{nome:"Creatina Dark Lab 500g",preco:"49,90",link:"https://meli.la/2GG79GG",categoria:"Saúde e Academia",emoji:"💪"},
+{nome:"Creatina 300g",preco:"37,90",link:"https://meli.la/2VrMJ5u",categoria:"Saúde e Academia",emoji:"💪"},
+{nome:"Kit 2 Regata Cropped",preco:"32,00",link:"https://s.shopee.com.br/8VBSnES7Iy",categoria:"Moda",emoji:"👚"},
+{nome:"Creme Redutor",preco:"19,90",link:"https://s.shopee.com.br/AUwXBh0i3K",categoria:"Beleza",emoji:"🧴"},
+{nome:"Cílios Postiços Longos Híbridos",preco:"16,40",link:"https://s.shopee.com.br/3g6Ds9BtV7",categoria:"Beleza",emoji:"👁️"},
+{nome:"Creme Rosa Power Multifuncional 300g",preco:"49,00",link:"https://s.shopee.com.br/115SvCOXYg",categoria:"Beleza",emoji:"🌹"},
+{nome:"Kit 4 Toalhas",preco:"79,90",link:"https://s.shopee.com.br/9V412xJog1",categoria:"Casa e Cozinha",emoji:"🛁"},
+{nome:"Forma de Gelo",preco:"30,90",link:"https://s.shopee.com.br/AAJhqIES2f",categoria:"Casa e Cozinha",emoji:"🧊"},
+{nome:"Henna Menela",preco:"36,54",link:"https://meli.la/1nmGagU",categoria:"Beleza",emoji:"✨"},
+{nome:"Kit Maquiagem Gloss",preco:"142,90",link:"https://meli.la/1pQ2tRr",categoria:"Beleza",emoji:"💄"},
+{nome:"Difusor de Aroma Sem Fio de Parede",preco:"22,55",link:"https://s.shopee.com.br/6fjrOTfVgQ",categoria:"Casa e Cozinha",emoji:"🌸"}
+];
+// ===== FIM DA LISTA =====
+let produtos;
+try{produtos=JSON.parse(localStorage.getItem("vitrineGivaldo"))||PRODUTOS}catch(e){produtos=PRODUTOS}
+let catAtiva="Todas",editando=-1;
+const grade=document.getElementById("grade"),vazio=document.getElementById("vazio"),catsEl=document.getElementById("categorias"),busca=document.getElementById("busca");
+function salvar(){try{localStorage.setItem("vitrineGivaldo",JSON.stringify(produtos))}catch(e){}}
+function desenharCats(){
+  const cats=["Todas",...new Set(produtos.map(p=>p.categoria))];
+  catsEl.innerHTML=cats.map(c=>'<button data-cat="'+c+'" class="'+(c===catAtiva?"ativa":"")+'">'+c+"</button>").join("");
+  catsEl.querySelectorAll("button").forEach(b=>b.onclick=()=>{catAtiva=b.dataset.cat;desenhar()});
+}
+function desenhar(){
+  desenharCats();
+  const q=busca.value.toLowerCase();
+  const lista=produtos.filter(p=>(catAtiva==="Todas"||p.categoria===catAtiva)&&p.nome.toLowerCase().includes(q));
+  grade.innerHTML=lista.map(p=>'<article class="card"><div class="emoji">'+(p.emoji||"🛒")+'</div><div class="cat">'+p.categoria+'</div><h2>'+p.nome+'</h2><div class="preco">R$ '+p.preco+'</div><a class="comprar" href="'+p.link+'" target="_blank" rel="noopener">Comprar</a></article>').join("");
+  vazio.style.display=lista.length?"none":"block";
+  desenharEditor();
+}
+busca.oninput=desenhar;
+const editor=document.getElementById("editor");
+document.getElementById("btnEditar").onclick=()=>{editor.style.display="block";desenharEditor()};
+document.getElementById("btnFechar").onclick=()=>editor.style.display="none";
+function limpar(){editando=-1;["fNome","fPreco","fLink","fEmoji"].forEach(id=>document.getElementById(id).value="")}
+document.getElementById("btnLimpar").onclick=limpar;
+document.getElementById("btnSalvar").onclick=()=>{
+  const p={nome:document.getElementById("fNome").value.trim(),preco:document.getElementById("fPreco").value.trim(),link:document.getElementById("fLink").value.trim(),categoria:document.getElementById("fCat").value,emoji:document.getElementById("fEmoji").value.trim()||"🛒"};
+  if(!p.nome||!p.preco||!p.link){alert("Preencha nome, preço e link.");return}
+  if(editando>=0)produtos[editando]=p;else produtos.push(p);
+  salvar();limpar();desenhar();alert("Produto salvo neste celular! Para publicar para todo mundo, gere o código e mande para o Velox.");
+};
+function desenharEditor(){
+  const el=document.getElementById("listaEditor");
+  el.innerHTML="<b>Produtos ("+produtos.length+")</b>"+produtos.map((p,i)=>'<div class="item"><span>'+(p.emoji||"🛒")+" "+p.nome+" — R$ "+p.preco+'</span><span><button class="cinza" data-ed="'+i+'">Editar</button> <button class="vermelho" data-ex="'+i+'">Excluir</button></span></div>').join("");
+  el.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ed,p=produtos[i];editando=i;document.getElementById("fNome").value=p.nome;document.getElementById("fPreco").value=p.preco;document.getElementById("fLink").value=p.link;document.getElementById("fCat").value=p.categoria;document.getElementById("fEmoji").value=p.emoji||"";editor.scrollTop=0});
+  el.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ex;if(confirm("Excluir "+produtos[i].nome+"?")){produtos.splice(i,1);salvar();desenhar()}});
+}
+document.getElementById("btnCodigo").onclick=()=>{
+  const cod="const PRODUTOS = "+JSON.stringify(produtos,null,1)+";";
+  const ta=document.getElementById("codigo");ta.value=cod;ta.select();
+  try{navigator.clipboard.writeText(cod);alert("Código copiado! Mande para o Velox publicar.")}catch(e){alert("Copie o código da caixinha e mande para o Velox.")}
+};
+desenhar();
+</script>
 </body>
 </html>
