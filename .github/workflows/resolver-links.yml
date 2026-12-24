@@ -1,8 +1,0 @@
-name: Resolver links
-on: [push, workflow_dispatch]
-jobs:
-  resolver:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          for c in 6Ky2iHPRoI 5AnU5J1XaZ 9KbKcA9JmF 9fIAhN8hZ2 5fllQh5eUq 8Km9K7XrO7 9AHd1qAJXG 8fQ6rXkJqF 6pyy5cWf7D 1gGNmP4fHc 5VQk7uR1eJ 4qBkT5U7H5 6VKu2y2G1n 5q5kP2f4bH 3B3Xw0d0cM 4qIELwpq1t; do echo "CODIGO $c"; curl -s -o /dev/null -D - -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36" "https://s.shopee.com.br/$c" | grep -iE "^(HTTP|location:)"; done
