@@ -152,3 +152,39 @@ render();
 </script>
 <style>/* Reforço de animações: movimento bem visível */ header .icone{animation:mascoteForte 2.6s ease-in-out infinite!important;will-change:transform}@keyframes mascoteForte{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-8px) rotate(1deg)}50%{transform:translateY(-14px) rotate(3deg)}75%{transform:translateY(-8px) rotate(-1deg)}}.redes a{animation:redeForte 2.8s ease-in-out infinite!important;will-change:transform}.redes a:nth-child(2){animation-delay:.25s!important}.redes a:nth-child(3){animation-delay:.5s!important}.redes a:nth-child(4){animation-delay:.75s!important}.redes a:nth-child(5){animation-delay:1s!important}.redes a:nth-child(6){animation-delay:1.25s!important}footer img.mini{animation:redeForte 2.8s ease-in-out infinite!important}@keyframes redeForte{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.08)}}header h1{background-size:220% auto!important;animation:tituloForte 3s linear infinite!important}@keyframes tituloForte{0%{background-position:0% center;filter:drop-shadow(0 0 6px rgba(255,234,0,.55));transform:scale(1)}50%{background-position:100% center;filter:drop-shadow(0 0 22px rgba(255,46,154,.95));transform:scale(1.03)}100%{background-position:0% center;filter:drop-shadow(0 0 6px rgba(255,234,0,.55));transform:scale(1)}}header>div:nth-of-type(3){animation:natalForte 2.2s ease-in-out infinite!important}@keyframes natalForte{0%,100%{transform:scale(1);text-shadow:0 0 8px rgba(255,234,0,.6)}50%{transform:scale(1.07);text-shadow:0 0 24px rgba(255,234,0,1),0 0 34px rgba(255,46,154,.9)}}body::before,header::before{animation:particulasCaemForte 8s linear infinite!important;opacity:.95!important}body::after,header::after{animation:particulasSobemForte 10s linear infinite!important;opacity:.9!important}@keyframes particulasCaemForte{from{transform:translateY(-40px)}to{transform:translateY(280px)}}@keyframes particulasSobemForte{from{transform:translateY(40px)}to{transform:translateY(-280px)}}.card a.comprar{animation:comprarForte 1.6s ease-in-out infinite!important}@keyframes comprarForte{0%,100%{transform:scale(1);box-shadow:0 0 8px rgba(255,46,154,.55)}50%{transform:scale(1.05);box-shadow:0 0 28px rgba(255,234,0,.95),0 0 36px rgba(0,212,255,.8)}}.btnWhats{animation:comprarForte 1.8s ease-in-out infinite!important}</style></body>
 </html>
+<!--baloes-->
+<style>
+/* Balões grandes e coloridos por categoria: toque num balão e veja só aquela categoria */
+.balao-titulo{text-align:center;font-size:22px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);margin:18px 10px 4px}
+.categorias{display:flex;flex-wrap:wrap;gap:20px 18px;justify-content:center;align-items:center;padding:16px 8px 30px;overflow:visible}
+.categorias button{width:136px;height:136px;flex:0 0 auto;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;border:4px solid #fff;color:#fff;font-size:17px;font-weight:800;line-height:1.15;text-shadow:0 1px 4px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px;position:relative;cursor:pointer;box-shadow:inset -14px -18px 28px rgba(0,0,0,.22),inset 12px 14px 24px rgba(255,255,255,.35),0 14px 24px rgba(0,0,0,.35);animation:balaoFlutua 3.2s ease-in-out infinite;transition:transform .2s}
+.categorias button::after{content:"";position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:14px solid rgba(255,255,255,.9)}
+.categorias button:hover{transform:scale(1.08) rotate(-2deg)}
+.categorias button:nth-child(1){background:radial-gradient(circle at 32% 28%,#ffe29a,#ff8a00 62%,#e65100)}
+.categorias button:nth-child(2){background:radial-gradient(circle at 32% 28%,#ffb3c7,#ff2e7e 62%,#b8004d);animation-delay:.25s}
+.categorias button:nth-child(3){background:radial-gradient(circle at 32% 28%,#a8f0ff,#0091ff 62%,#0057b8);animation-delay:.5s}
+.categorias button:nth-child(4){background:radial-gradient(circle at 32% 28%,#f3c6ff,#a100f2 62%,#5e00a3);animation-delay:.75s}
+.categorias button:nth-child(5){background:radial-gradient(circle at 32% 28%,#c6ffb3,#00b248 62%,#006e2c);animation-delay:1s}
+.categorias button:nth-child(6){background:radial-gradient(circle at 32% 28%,#fff3a8,#ffc400 62%,#e07b00);animation-delay:1.25s}
+.categorias button:nth-child(7){background:radial-gradient(circle at 32% 28%,#ffc4a8,#ff5722 62%,#bf360c);animation-delay:1.5s}
+.categorias button:nth-child(8){background:radial-gradient(circle at 32% 28%,#b3e5ff,#00acc1 62%,#006064);animation-delay:1.75s}
+.categorias button:nth-child(9){background:radial-gradient(circle at 32% 28%,#d1c4ff,#651fff 62%,#311b92);animation-delay:2s}
+.categorias button:nth-child(10){background:radial-gradient(circle at 32% 28%,#ffd1dc,#e91e63 62%,#880e4f);animation-delay:2.25s}
+.categorias button:nth-child(n+11){background:radial-gradient(circle at 32% 28%,#ffe29a,#ff4081 62%,#ad1457)}
+.categorias button.ativa{border-color:#ffd600;transform:scale(1.14);box-shadow:0 0 0 5px rgba(255,214,0,.55),0 0 34px rgba(255,214,0,.9),inset -14px -18px 28px rgba(0,0,0,.22),inset 12px 14px 24px rgba(255,255,255,.35)}
+.balao-emoji{font-size:40px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.balao-qtd{font-size:12px;font-weight:700;background:rgba(0,0,0,.28);border-radius:999px;padding:2px 9px}
+@keyframes balaoFlutua{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media(max-width:560px){.categorias{gap:18px 12px}.categorias button{width:108px;height:108px;font-size:15px}.balao-emoji{font-size:32px}.balao-titulo{font-size:19px}}
+</style>
+<script>
+(function(){
+var emojis={"Todos":"🛍️","Cozinha":"🍳","Casa":"🏠","Beleza":"💄","Suplementos":"💪","Moda":"👚","Veículos":"🚲","Eletrônicos":"📱","Escolar":"🎒","Moto":"🏍️"};
+if(!document.getElementById("balaoTitulo")){var h=document.createElement("div");h.id="balaoTitulo";h.className="balao-titulo";h.textContent="🎈 Toque em um balão para ver só aquela categoria 🎈";catsEl.parentNode.insertBefore(h,catsEl);}
+renderCats=function(){catsEl.innerHTML=categorias().map(function(c){var q=c==="Todos"?produtos.length:produtos.filter(function(p){return p.categoria===c}).length;return '<button type="button" class="'+(c===categoriaAtiva?"ativa":"")+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===categoriaAtiva)+'" aria-label="Ver produtos de '+esc(c)+'"><span class="balao-emoji">'+(emojis[c]||"🎈")+'</span><span>'+esc(c)+'</span><span class="balao-qtd">'+q+(q===1?" item":" itens")+'</span></button>'}).join("");catsEl.querySelectorAll("button").forEach(function(b){b.onclick=function(){categoriaAtiva=b.dataset.cat;render();var g=document.getElementById("grade");if(g)g.scrollIntoView({behavior:"smooth",block:"start"});};});};
+categoriaAtiva="";
+var v=document.getElementById("vazio");if(v)v.textContent="👆 Toque em um balão colorido acima para ver os produtos daquela categoria.";
+busca.oninput=function(){if(busca.value.trim()&&!categoriaAtiva)categoriaAtiva="Todos";render();};
+render();
+})();
+</script>
