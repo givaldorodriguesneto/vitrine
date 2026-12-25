@@ -83,7 +83,7 @@ header{position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(
 <div id="listaEditor"></div>
 <div class="linha">
 <button class="btnAzul" id="btnGerar">📋 Gerar código para publicar</button>
-<button class="btnCinza" id="btnFechar">Fechar</button>
+<button class="btnCinza" id="btnFechar">Fechar</button> <button class="btnVermelho" id="btnRestaurar">Restaurar lista do site</button>
 </div>
 <textarea id="codigoGerado" readonly></textarea>
 <p id="status"></p>
@@ -127,20 +127,20 @@ const PRODUTOS = [
    {"nome":"Luva para Moto X11 Fit X","preco":"89,25","emoji":"🧤","categoria":"Moto","link":"https://s.shopee.com.br/5qAm2qZVhq","img":"imagens/luva-moto-neon.jpg"}, {"nome":"Gravata Carnaval Cores Alegres","preco":"39,90","emoji":"🎭","categoria":"Carnaval","link":"https://s.shopee.com.br/AAJlSIVBas","img":"imagens/carnaval-gravata-foto.jpg"}, {"nome":"Sombrinha Frevo Colorida","preco":"34,14","emoji":"☂️","categoria":"Carnaval","link":"https://s.shopee.com.br/907o49vct2","img":"imagens/carnaval-sombrinha-foto.jpg"}, {"nome":"Máscara de Boi Carnaval","preco":"59,99","emoji":"🐂","categoria":"Carnaval","link":"https://s.shopee.com.br/2BHTvbdaDx","img":"imagens/carnaval-mascara-foto.jpg"}, {"nome":"Saia de Tule Carnaval 40cm","preco":"a partir de R$ 18,09","emoji":"👗","categoria":"Carnaval","link":"https://s.shopee.com.br/2BHTvbuq1m","img":"imagens/carnaval-saia-foto.jpg"}, {"nome":"Body Metalizado Carnaval","preco":"60,00","emoji":"✨","categoria":"Carnaval","link":"https://s.shopee.com.br/3BA17S96wX","img":"imagens/carnaval-body-neon-foto.jpg"}, {"nome":"Arquinho Tiara Dentista","preco":"25,00","emoji":"🦷","categoria":"Carnaval","link":"https://s.shopee.com.br/qm6LAZSHM","img":"imagens/carnaval-tiaradentista-foto.jpg"}, {"nome":"Body Meninas Superpoderosas","preco":"31,90","emoji":"💖","categoria":"Carnaval","link":"https://s.shopee.com.br/70MjgVTEbG","img":"imagens/carnaval-body-superpoderosas-foto.jpg"}, {"nome":"Glitter Purpurina 200g","preco":"a partir de R$ 17,99","emoji":"🌟","categoria":"Carnaval","link":"https://s.shopee.com.br/20y3jKUGaH","img":"imagens/carnaval-glitter-foto.jpg"}, {"nome":"Kit Confete e Serpentina","preco":"24,90","emoji":"🎉","categoria":"Carnaval","link":"https://s.shopee.com.br/70MjgX2N7C","img":"imagens/carnaval-confete-foto.jpg"}, {"nome":"Fantasia Bruxa Adulto Carnaval","preco":"59,80","emoji":"🧙‍♀️","categoria":"Carnaval","link":"https://s.shopee.com.br/2VuKKH62NU","img":"imagens/carnaval-fantasia-bruxa-foto.jpg"},
 ];
 let produtos;
-try{produtos=JSON.parse(localStorage.getItem("vitrineProdutos"))||null}catch(e){produtos=null}
-if(!Array.isArray(produtos)||!produtos.length)produtos=JSON.parse(JSON.stringify(PRODUTOS));
+try{produtos=JSON.parse(localStorage.getItem("vitrine_produtos_v2"))||null}catch(e){produtos=null}
+if(!Array.isArray(produtos)||produtos.length<PRODUTOS.length)produtos=JSON.parse(JSON.stringify(PRODUTOS));
 produtos=produtos.map(p=>{const o=PRODUTOS.find(x=>x.nome===p.nome);return o&&o.img&&!p.img?Object.assign({},p,{img:o.img}):p});
 let categoriaAtiva="Todos",editando=-1;
 const grade=document.getElementById("grade"),vazio=document.getElementById("vazio"),busca=document.getElementById("busca"),catsEl=document.getElementById("categorias");
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function salvar(){try{localStorage.setItem("vitrineProdutos",JSON.stringify(produtos))}catch(e){}}
+function salvar(){try{localStorage.setItem("vitrine_produtos_v2",JSON.stringify(produtos))}catch(e){}}
 function categorias(){const c=["Todos"];produtos.forEach(p=>{if(p.categoria&&!c.includes(p.categoria))c.push(p.categoria)});return c}
 function renderCats(){catsEl.innerHTML=categorias().map(c=>'<button class="'+(c===categoriaAtiva?'ativa':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");catsEl.querySelectorAll("button").forEach(b=>b.onclick=()=>{categoriaAtiva=b.dataset.cat;render()})}
 function render(){renderCats();const termo=busca.value.trim().toLowerCase();const lista=produtos.filter(p=>(categoriaAtiva==="Todos"||p.categoria===categoriaAtiva)&&(!termo||p.nome.toLowerCase().includes(termo)));grade.innerHTML=lista.map(p=>'<div class="card">'+(p.img?'<img class="foto" src="'+esc(p.img)+'" alt="'+esc(p.nome)+'" loading="lazy">':'<div class="emoji">'+esc(p.emoji||"🛍️")+'</div>')+'<div class="cat">'+esc(p.categoria)+'</div><h2>'+esc(p.nome)+'</h2><div class="preco">'+(p.preco.indexOf("R$")>=0?esc(p.preco):"R$ "+esc(p.preco))+'</div><a class="comprar" href="'+esc(p.link)+'" target="_blank" rel="noopener">Comprar 🛒</a></div>').join("");vazio.style.display=lista.length?"none":"block";renderEditor()}
 busca.oninput=render;
 const editor=document.getElementById("editor");
 document.getElementById("btnEditar").onclick=()=>{editor.style.display="block"};
-document.getElementById("btnFechar").onclick=()=>{editor.style.display="none"};
+document.getElementById("btnRestaurar").onclick=()=>{localStorage.removeItem("vitrine_produtos_v2");localStorage.removeItem("vitrineProdutos");produtos=JSON.parse(JSON.stringify(PRODUTOS));categoriaAtiva="";render();renderEditor();document.getElementById("status").textContent="Lista do site restaurada ("+produtos.length+" produtos).";};document.getElementById("btnFechar").onclick=()=>{editor.style.display="none"};
 function campo(id){return document.getElementById(id).value.trim()}
 function limpar(){["fNome","fPreco","fEmoji","fCategoria","fLink","fImg"].forEach(id=>document.getElementById(id).value="");editando=-1;document.getElementById("btnSalvar").textContent="💾 Salvar produto"}
 document.getElementById("btnLimpar").onclick=limpar;
