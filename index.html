@@ -259,7 +259,7 @@ lb.innerHTML='<div class="lb-caixa"><button class="lb-fechar" aria-label="Fechar
 document.body.appendChild(lb);
 var fotos=[],indice=0,produtoAtual=null,cacheGaleria={};
 function mostrar(i){if(!fotos.length)return;indice=(i+fotos.length)%fotos.length;var img=lb.querySelector(".lb-img");img.src=fotos[indice];img.alt=produtoAtual?produtoAtual.nome:"";lb.querySelectorAll(".lb-thumbs img").forEach(function(t,j){t.classList.toggle("ativa",j===indice)});lb.querySelector(".lb-ant").disabled=fotos.length<2;lb.querySelector(".lb-prox").disabled=fotos.length<2;lb.querySelector(".lb-status").textContent=fotos.length>1?("Foto "+(indice+1)+" de "+fotos.length):"";}
-function montarThumbs(){var box=lb.querySelector(".lb-thumbs");box.innerHTML=fotos.map(function(f,j){return '<img src="'+esc(f)+'" alt="Foto '+(j+1)+'" data-j="'+j+'">'}).join("");box.querySelectorAll("img").forEach(function(t){t.onclick=function(){mostrar(+t.dataset.j)};t.onerror=function(){var j=+t.dataset.j;if(fotos.length>1){fotos.splice(j,1);montarThumbs();mostrar(Math.min(indice,fotos.length-1));}};});}
+function montarThumbs(){var box=lb.querySelector(".lb-thumbs");box.innerHTML=fotos.map(function(f,j){return '<img src="'+esc(f)+'" alt="Foto '+(j+1)+'" data-j="'+j+'">'}).join("");box.querySelectorAll("img").forEach(function(t){t.onclick=function(){mostrar(+t.dataset.j)};t.onerror=function(){if(fotos.length>1){var u=t.src;fotos=fotos.filter(function(x){return x!==u;});montarThumbs();mostrar(Math.min(indice,fotos.length-1));}};});}
 function fechar(){lb.classList.remove("aberto");document.body.style.overflow="";produtoAtual=null;}
 lb.querySelector(".lb-fechar").onclick=fechar;
 lb.addEventListener("click",function(e){if(e.target===lb)fechar();});
