@@ -304,3 +304,6 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
+
+<!-- Contagem regressiva ate 01/01/2027 00:00 America/Recife -->
+<script>(function(){var alvo=Date.parse("2027-01-01T00:00:00-03:00");var el=document.createElement("div");el.id="contagem-2027";el.setAttribute("role","timer");el.style.cssText="display:block;text-align:center;font-weight:700;font-size:1.25rem;line-height:1.4;padding:14px 16px;background:#111827;color:#fff;position:relative;z-index:9999";document.body.prepend(el);function atualizar(){var ms=Math.max(0,alvo-Date.now());var horas=(ms/3600000).toFixed(4).replace(".",",");el.textContent="Faltam "+horas+" horas para 2027";}atualizar();setInterval(atualizar,250);})();</script>
