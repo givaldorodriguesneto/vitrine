@@ -228,3 +228,79 @@ render=function(){
 render();
 })();
 </script>
+
+<!-- lightbox: foto maior com galeria ao clicar -->
+<style>
+.card img.foto{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(5,0,20,.93);z-index:60;display:none;overflow-y:auto;padding:18px}
+#lightbox.aberto{display:flex}
+.lb-caixa{max-width:860px;width:100%;margin:auto;background:#1a0533;border:2px solid #7b5cff;border-radius:22px;padding:18px;text-align:center;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.lb-fechar{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#ff2e9a;color:#fff;font-size:22px;font-weight:bold;cursor:pointer;z-index:2}
+.lb-img{max-width:100%;max-height:60vh;object-fit:contain;border-radius:16px;background:#fff}
+.lb-thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.lb-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;cursor:pointer;border:3px solid transparent;background:#fff}
+.lb-thumbs img.ativa{border-color:#ffea00}
+.lb-nav{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.lb-nav button{border:0;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:bold;cursor:pointer;background:#00a2ff;color:#fff}
+.lb-nav button:disabled{opacity:.35;cursor:default}
+.lb-cat{color:#7ee7ff;font-size:13px;letter-spacing:.6px;text-transform:uppercase;margin-top:10px}
+.lb-nome{font-size:24px;line-height:1.25;margin:6px 0}
+.lb-desc{color:#e8e0ff;font-size:15px;line-height:1.5;max-width:640px;margin:0 auto}
+.lb-preco{color:#ffea00;font-size:32px;font-weight:bold;margin:12px 0}
+.lb-comprar{display:block;max-width:420px;margin:0 auto;background:linear-gradient(90deg,#ff2e9a,#7b2eff,#00a2ff);color:#fff;text-decoration:none;font-size:19px;font-weight:bold;padding:16px 12px;border-radius:999px}
+.lb-status{color:#bdf3ff;font-size:14px;min-height:20px;margin-top:8px}
+@media(max-width:600px){#lightbox{padding:8px}.lb-caixa{padding:12px;border-radius:16px}.lb-img{max-height:50vh}.lb-thumbs img{width:52px;height:52px}.lb-nome{font-size:20px}.lb-preco{font-size:27px}}
+</style>
+<script>
+(function(){
+var idsShopee={"Teclado Infantil de Animais Musical":"1253563421/23394417389","Quadro de Rotina Infantil Educativo":"1499911380/21298268558","Jogo da Memória Trilíngue Animais MDF":"1499911380/23598926856","Pote da Conquista Infantil MDF":"1499911380/23598640495","Chocalho Infantil Coala Zippy":"368026611/23193874202","Chocalho Infantil Coelho Zippy":"368026611/23193874215","Kit 2 Bolha de Sabão Infantil Personagens":"1643615915/22899004833","Carrinho de Montar com Engrenagens 6 Peças":"1167776626/50606089198","Jogo da Velha Eletrônico Infantil":"1167776626/58200119289","Bicicleta de Equilíbrio Futurista sem Pedal":"1620937836/58203657339","Tapete de Desenho Mágico com Canetas de Água":"406969593/23294357296","Barco Didático de Encaixe que Flutua":"567393198/9696829575","Tapete Tatame EVA Numérico 10 Peças 29x29":"567393198/58254212408","Cozinha Infantil Super Lava Louça":"567393198/20697733096","Patinete Infantil 3 Rodas Guidão Regulável":"545610131/23594517233","Bicicleta de Equilíbrio Maral sem Pedal":"545610131/22294291018","Kit 2 Walkie Talkie Infantil":"1611630002/58212947551","Guitarrinha Baby Tigre Musical":"1200320175/19598324287","Kit Ferramenta Quebra-Cabeça 98 Peças":"1283327629/58201793882","Bloco de Montar Magnético 60 Peças":"1097176124/58268523630"};
+var lb=document.createElement("div");lb.id="lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");
+lb.innerHTML='<div class="lb-caixa"><button class="lb-fechar" aria-label="Fechar">✕</button><img class="lb-img" alt=""><div class="lb-thumbs"></div><div class="lb-nav"><button class="lb-ant">◀ Anterior</button><button class="lb-prox">Próxima ▶</button></div><div class="lb-status"></div><div class="lb-cat"></div><h2 class="lb-nome"></h2><p class="lb-desc"></p><div class="lb-preco"></div><a class="lb-comprar" target="_blank" rel="noopener sponsored">Comprar 🛒</a></div>';
+document.body.appendChild(lb);
+var fotos=[],indice=0,produtoAtual=null,cacheGaleria={};
+function mostrar(i){if(!fotos.length)return;indice=(i+fotos.length)%fotos.length;var img=lb.querySelector(".lb-img");img.src=fotos[indice];img.alt=produtoAtual?produtoAtual.nome:"";lb.querySelectorAll(".lb-thumbs img").forEach(function(t,j){t.classList.toggle("ativa",j===indice)});lb.querySelector(".lb-ant").disabled=fotos.length<2;lb.querySelector(".lb-prox").disabled=fotos.length<2;lb.querySelector(".lb-status").textContent=fotos.length>1?("Foto "+(indice+1)+" de "+fotos.length):"";}
+function montarThumbs(){var box=lb.querySelector(".lb-thumbs");box.innerHTML=fotos.map(function(f,j){return '<img src="'+esc(f)+'" alt="Foto '+(j+1)+'" data-j="'+j+'">'}).join("");box.querySelectorAll("img").forEach(function(t){t.onclick=function(){mostrar(+t.dataset.j)}});}
+function fechar(){lb.classList.remove("aberto");document.body.style.overflow="";produtoAtual=null;}
+lb.querySelector(".lb-fechar").onclick=fechar;
+lb.addEventListener("click",function(e){if(e.target===lb)fechar();});
+lb.querySelector(".lb-ant").onclick=function(){mostrar(indice-1)};
+lb.querySelector(".lb-prox").onclick=function(){mostrar(indice+1)};
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("aberto"))return;if(e.key==="Escape")fechar();if(e.key==="ArrowLeft")mostrar(indice-1);if(e.key==="ArrowRight")mostrar(indice+1);});
+var toqueX=null;lb.addEventListener("touchstart",function(e){toqueX=e.changedTouches[0].clientX},{passive:true});lb.addEventListener("touchend",function(e){if(toqueX===null)return;var dx=e.changedTouches[0].clientX-toqueX;if(Math.abs(dx)>45)mostrar(indice+(dx<0?1:-1));toqueX=null;},{passive:true});
+function idsDoProduto(p){
+ if(idsShopee[p.nome])return Promise.resolve(idsShopee[p.nome]);
+ var m=(p.link||"").match(/product\/(\d+)\/(\d+)/);if(m)return Promise.resolve(m[1]+"/"+m[2]);
+ return fetch(p.link,{redirect:"follow"}).then(function(r){var mm=(r.url||"").match(/product\/(\d+)\/(\d+)/)||(r.url||"").match(/opaanlp\/(\d+)\/(\d+)/);return mm?mm[1]+"/"+mm[2]:null;}).catch(function(){return null;});
+}
+function buscarGaleria(p){
+ if(cacheGaleria[p.nome])return Promise.resolve(cacheGaleria[p.nome]);
+ return idsDoProduto(p).then(function(ids){
+  if(!ids)return null;var partes=ids.split("/");
+  return fetch("https://shopee.com.br/api/v4/pdp/get_pc?shop_id="+partes[0]+"&item_id="+partes[1]).then(function(r){return r.json();}).then(function(j){
+   var imgs=j&&j.data&&j.data.item&&j.data.item.images;if(!imgs||!imgs.length)return null;
+   var urls=imgs.map(function(h){return "https://down-br.img.susercontent.com/file/"+h;});
+   cacheGaleria[p.nome]=urls;return urls;
+  });
+ }).catch(function(){return null;});
+}
+document.addEventListener("click",function(e){
+ var img=e.target.closest?e.target.closest(".card img.foto"):null;if(!img)return;
+ var p=null;try{p=produtos.find(function(x){return x.nome===img.alt;});}catch(err){}
+ if(!p)p={nome:img.alt,img:img.src,categoria:"",preco:"",link:"#"};
+ produtoAtual=p;fotos=[p.img||img.src];indice=0;
+ lb.querySelector(".lb-cat").textContent=p.categoria||"";
+ lb.querySelector(".lb-nome").textContent=p.nome;
+ lb.querySelector(".lb-desc").innerHTML="<b>Detalhes:</b> "+esc(window.descProduto?descProduto(p):(p.desc||""));
+ lb.querySelector(".lb-preco").textContent=p.preco||"";
+ var comprar=lb.querySelector(".lb-comprar");comprar.href=p.link||"#";
+ montarThumbs();mostrar(0);
+ lb.querySelector(".lb-status").textContent="Buscando outras fotos na Shopee…";
+ lb.classList.add("aberto");document.body.style.overflow="hidden";lb.scrollTop=0;
+ buscarGaleria(p).then(function(urls){
+  if(produtoAtual!==p)return;
+  if(urls&&urls.length){var todas=[];[p.img].concat(urls).forEach(function(u){if(u&&todas.indexOf(u)<0)todas.push(u);});fotos=todas;montarThumbs();mostrar(0);}
+  else lb.querySelector(".lb-status").textContent="";
+ });
+});
+})();
+</script>
